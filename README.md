@@ -23,6 +23,8 @@
 - [Scoring and thresholds](#scoring-and-thresholds)
 - [Install](#install)
 - [CLI usage](#cli-usage)
+- [Use in CI](#use-in-ci)
+- [Use it in Claude](#use-it-in-claude)
 - [MCP usage (for agents)](#mcp-usage-for-agents)
 - [Example output](#example-output)
 - [Project layout](#project-layout)
@@ -30,6 +32,7 @@
 - [Roadmap](#roadmap)
 - [FAQ](#faq)
 - [Contributing](#contributing)
+- [Privacy Policy](#privacy-policy)
 - [License](#license)
 
 ---
@@ -189,6 +192,38 @@ See [`SCHEMA.md`](SCHEMA.md) for the frozen `--json` and MCP output schema contr
 - run: tarpit-guard ./vendor --quiet
 ```
 
+## Use in CI
+
+In normal (non-JSON) mode the CLI exits `1` when at least one file is flagged and `0` when none are, so it can gate a build directly. `--quiet` only changes the output — it prints flagged files — and does not change the exit code. `--json` always exits `0`, so a JSON-mode job must parse the `flagged` count itself if it needs to fail the build.
+
+```yaml
+name: tarpit-guard
+on: [pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pipx run tarpit-guard . --quiet
+```
+
+---
+
+## Use it in Claude
+
+**Claude Desktop (one click, nothing else to install).** Download `tarpit-guard-<version>.mcpb` from the [latest release](https://github.com/ManiraM-1/tarpit-guard/releases/latest) and double-click it, or drag it into the Claude Desktop window. You can also open **Settings > Extensions > Advanced settings > Install Extension...** and pick the file. Claude Desktop sets up Python and the dependencies for you.
+
+**Claude Code.** Install the plugin from this repository. It adds a `tarpit-check` skill that tells Claude to run the `tarpit-guard` CLI before reading suspicious code:
+
+```
+/plugin install tarpit-guard --marketplace ManiraM-1/tarpit-guard
+```
+
+The extension gives Claude the three MCP tools below; the plugin's skill runs the same checks through the CLI. Then ask, for example, "check vendor/app.min.js for a tarpit before you read it". To build the extension yourself, run `mcpb/build.sh` (needs Node.js and Python 3.11+).
+
 ---
 
 ## MCP usage (for agents)
@@ -213,7 +248,14 @@ To add it to an MCP client such as Claude Desktop, Cursor or VS Code, use this c
 }
 ```
 
-It exposes three tools:
+Or run it in Docker, mounting the code to check read-only:
+
+```bash
+docker build -t tarpit-guard .
+docker run -i --rm -v "$PWD:/work:ro" tarpit-guard
+```
+
+It exposes three read-only tools:
 
 | Tool | Use |
 |---|---|
@@ -278,6 +320,8 @@ tarpit-guard/
    |- detector.py         # scoring engine (stdlib only)
    |- cli.py              # command-line entry point
    |- mcp_server.py       # FastMCP wrapper
+|- mcpb/                  # Claude Desktop extension: manifest, icon, build.sh
+|- plugin/                # Claude plugin: tarpit-check skill (Markdown only)
 ```
 
 ---
@@ -332,6 +376,12 @@ New here? Browse the [good first issues](https://github.com/ManiraM-1/tarpit-gua
 **Ground rule:** this is a *detector*, not a deobfuscator. PRs that reverse, strip, or extract secrets from hardened code are out of scope and will not be merged. The tool reads shape, never meaning.
 
 **Workflow:** fork, branch, make sure `python eval_corpus.py` still exits clean (0 false positives / negatives), and open a PR describing what you changed and why. New detection behavior should come with a corpus sample that demonstrates it.
+
+---
+
+## Privacy Policy
+
+tarpit-guard collects no data. It runs locally, makes no network requests while it runs, and stores nothing. Installing it downloads packages from PyPI. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ---
 

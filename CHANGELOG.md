@@ -8,6 +8,19 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 - `tarpit-guard --version` prints the installed version and exits.
+- Claude Desktop extension: every release now attaches a one-click
+  `tarpit-guard-<version>.mcpb` bundle (built by `mcpb/build.sh`).
+- Claude plugin in `plugin/`: a `tarpit-check` skill that tells Claude to
+  run the `tarpit-guard` CLI before reading suspicious code. Installable in Claude Code with
+  `/plugin install tarpit-guard --marketplace ManiraM-1/tarpit-guard`.
+- `PRIVACY.md` privacy policy.
+- `Dockerfile` for running the MCP server in a container, and `glama.json`
+  for the Glama directory listing.
+
+### Changed
+- MCP tools now describe every parameter, carry read-only annotations and
+  clearer descriptions, and the server sends usage instructions to clients.
+- The `[mcp]` extra now requires `fastmcp>=2.3`.
 
 ## [0.2.2] - 2026-11-28
 
