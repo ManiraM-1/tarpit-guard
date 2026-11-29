@@ -9,6 +9,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - Direct unit tests for the detector's `_shannon_entropy`, `_clamp` and
   `_is_garbled` helpers (#14).
+- `tarpit-guard --version` prints the installed version and exits.
 - Claude Desktop extension: every release now attaches a one-click
   `tarpit-guard-<version>.mcpb` bundle (built by `mcpb/build.sh`).
 - Claude plugin in `plugin/`: a `tarpit-check` skill that tells Claude to
