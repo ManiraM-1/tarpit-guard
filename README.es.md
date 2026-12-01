@@ -11,6 +11,11 @@
   <a href="https://pypi.org/project/tarpit-guard/"><img src="https://img.shields.io/pypi/v/tarpit-guard" alt="PyPI"></a>
   <a href="https://pypi.org/project/tarpit-guard/"><img src="https://img.shields.io/pypi/pyversions/tarpit-guard" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
+  <a href="https://mcprush.com/maniram-1/tarpit-guard-mcp"><img src="https://img.shields.io/badge/mcprush-Grade%20A-brightgreen" alt="mcprush: Grade A"></a>
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo: tarpit-guard deja pasar dos archivos normales y marca como tarpit un archivo endurecido con BLA" width="720">
 </p>
 
 [English](README.md) | **Español**
