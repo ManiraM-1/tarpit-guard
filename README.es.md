@@ -300,6 +300,12 @@ encounter unfamiliar file
 
 El filtro convierte "leer todo y cruzar los dedos" en una decisión deliberada y con presupuesto.
 
+### Dónde encontrarlo
+
+El servidor MCP aparece en el [registro oficial de MCP](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ManiraM-1/tarpit-guard) (como `io.github.ManiraM-1/tarpit-guard`), en [Glama](https://glama.ai/mcp/servers?query=tarpit-guard) y en mcprush, y el paquete está en [PyPI](https://pypi.org/project/tarpit-guard/).
+
+[![Tarpit Guard MCP server](https://mcprush.com/badge/tarpit-guard-mcp/card.svg)](https://mcprush.com/to/tarpit-guard-mcp?ref=badge)
+
 ---
 
 ## Ejemplo de salida

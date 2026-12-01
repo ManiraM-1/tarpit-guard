@@ -299,6 +299,12 @@ encounter unfamiliar file
 
 The guard turns "read everything and hope" into a deliberate, budgeted decision.
 
+### Where to find it
+
+The MCP server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ManiraM-1/tarpit-guard) (as `io.github.ManiraM-1/tarpit-guard`), on [Glama](https://glama.ai/mcp/servers?query=tarpit-guard) and on mcprush, and the package is on [PyPI](https://pypi.org/project/tarpit-guard/).
+
+[![Tarpit Guard MCP server](https://mcprush.com/badge/tarpit-guard-mcp/card.svg)](https://mcprush.com/to/tarpit-guard-mcp?ref=badge)
+
 ---
 
 ## Example output
