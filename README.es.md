@@ -11,7 +11,14 @@
   <a href="https://pypi.org/project/tarpit-guard/"><img src="https://img.shields.io/pypi/v/tarpit-guard" alt="PyPI"></a>
   <a href="https://pypi.org/project/tarpit-guard/"><img src="https://img.shields.io/pypi/pyversions/tarpit-guard" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ManiraM-1/tarpit-guard"><img src="https://img.shields.io/badge/MCP%20Registry-listed-blue" alt="Official MCP Registry: listed"></a>
+  <a href="https://glama.ai/mcp/servers?query=tarpit-guard"><img src="https://img.shields.io/badge/Glama-listed-blue" alt="Glama: listed"></a>
   <a href="https://mcprush.com/maniram-1/tarpit-guard-mcp"><img src="https://img.shields.io/badge/mcprush-Grade%20A-brightgreen" alt="mcprush: Grade A"></a>
+  <a href="https://alternativeto.net/software/tarpit-guard/about/?utm_source=badge&amp;utm_medium=referral"><img src="https://alternativeto.net/static/badges/badge-compact-color.svg" alt="tarpit-guard | AlternativeTo" height="20"></a>
+  <a href="https://maniram.hashnode.dev/why-i-built-tarpit-guard-spotting-ai-tarpits-before-your-agent-burns-tokens"><img src="https://img.shields.io/badge/Hashnode-why%20I%20built%20it-2962FF?logo=hashnode&amp;logoColor=white" alt="Hashnode: why I built it (English)"></a>
 </p>
 
 <p align="center">
@@ -302,12 +309,6 @@ encounter unfamiliar file
 ```
 
 El filtro convierte "leer todo y cruzar los dedos" en una decisión deliberada y con presupuesto.
-
-### Dónde encontrarlo
-
-El servidor MCP aparece en el [registro oficial de MCP](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ManiraM-1/tarpit-guard) (como `io.github.ManiraM-1/tarpit-guard`), en [Glama](https://glama.ai/mcp/servers?query=tarpit-guard) y en mcprush, y el paquete está en [PyPI](https://pypi.org/project/tarpit-guard/).
-
-[![Tarpit Guard MCP server](https://mcprush.com/badge/tarpit-guard-mcp/card.svg)](https://mcprush.com/to/tarpit-guard-mcp?ref=badge)
 
 ---
 
