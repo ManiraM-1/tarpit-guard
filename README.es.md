@@ -40,10 +40,19 @@
 
 **Las contribuciones son bienvenidas**, en especial muestras reales que amplíen el corpus de pruebas. Consulta [Cómo contribuir](#cómo-contribuir) o toma un [good first issue](https://github.com/ManiraM-1/tarpit-guard/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
+## Comparación
+
+<p align="center">
+  <img src="assets/benchmark.png" alt="Benchmark: tarpit-guard detecta 132 de 132 archivos ofuscados con 0 de 87 falsas alarmas; obfuscation-detector detecta 96 de 132 con 47 de 87 falsas alarmas" width="720">
+</p>
+
+Ambas herramientas analizaron los mismos 219 archivos JavaScript con su configuración por defecto: 132 archivos generados por tres ofuscadores reales y 87 archivos normales de bibliotecas populares de npm. El método completo, las advertencias y cómo repetirlo con un solo comando están en [benchmark/](benchmark/).
+
 ---
 
 ## Contenido
 
+- [Comparación](#comparación)
 - [El problema](#el-problema)
 - [Qué es y hasta dónde llega](#qué-es-y-hasta-dónde-llega)
 - [Cómo funciona](#cómo-funciona)
