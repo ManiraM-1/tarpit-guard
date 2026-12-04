@@ -64,9 +64,11 @@ def main(argv=None):
     fingerprints = repo_fingerprints(args.path) if os.path.isdir(args.path) else []
 
     results = []
+    skipped = []
     for fp in _iter_files(args.path):
         r = analyze_file(fp)
         if "error" in r:
+            skipped.append((fp, r.get("error", "unknown")))
             continue
         r["hardened"] = r["score"] >= args.threshold
         results.append(r)
@@ -106,6 +108,9 @@ def main(argv=None):
                   f"garbled_idents={ev['garbled_identifiers']}, decoy_hits={ev['decoy_vocab_hits']}")
             print(f"         fired: {', '.join(r['fired_signals'])}")
             print(f"         -> {r['recommended_strategy']}")
+
+    for fp, err in skipped:
+        print(f"skipped (unreadable): {fp}: {err}", file=sys.stderr)
 
     return 1 if flagged else 0
 
