@@ -20,6 +20,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   (KaTeX, pdf.js, pako, crypto-js, jszip, xlsx, markdown-it, mermaid and others).
   Decoder loops now add to the weighted score but no longer force a TARPIT verdict on their own.
 
+### Changed
+- Claude plugin: remove install commands and web addresses from the plugin's README, skill and manifest so it passes the plugin directory's policy check.
+
 ## [0.2.3] - 2026-11-30
 
 ### Added

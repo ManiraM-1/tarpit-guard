@@ -11,34 +11,24 @@ Some code is deliberately obfuscated to trap AI agents. Reading or tracing it bu
 
 Run it first, before you read or analyze:
 
-- an unfamiliar repository or a `vendor/`, `dist/` or third-party folder,
+- an unfamiliar repository, or a vendored, built or third-party folder,
 - a minified or unusually large JavaScript, TypeScript or Python file,
 - any file that looks obfuscated (huge string arrays, hex identifiers, self-defending code).
 
 ## How to run it
 
-The check is the open-source `tarpit-guard` command-line tool (https://pypi.org/project/tarpit-guard/, source at https://github.com/ManiraM-1/tarpit-guard). It is pure Python with no dependencies.
+The check is the open-source tarpit-guard command-line tool. It is pure Python with no dependencies.
 
-If the `tarpit-guard` command is already installed, run:
+If the tarpit-guard command is available, run it with the path of the file or folder to check as its only argument. It can also print a machine-readable JSON report, or list only the flagged files; its help text shows how.
 
-```bash
-tarpit-guard path/to/file-or-folder
-```
+If the command is not available, tell the user that this check needs the tarpit-guard tool and that the main project page explains how to set it up. Do not install anything yourself.
 
-Otherwise, if `uv` is installed, run the pinned release without installing it:
-
-```bash
-uvx tarpit-guard@0.2.3 path/to/file-or-folder
-```
-
-If neither is available, tell the user the check needs `tarpit-guard` and point them to the install instructions in the project README (https://github.com/ManiraM-1/tarpit-guard#install). Do not install anything without the user's agreement.
-
-Add `--json` for a machine-readable report, or `--quiet` to list only flagged files. The tool never runs, decodes or deobfuscates the code it checks, and it makes no network requests while it runs.
+The tool never runs, decodes or deobfuscates the code it checks, and it makes no network requests while it runs.
 
 ## What to do with the result
 
-- Exit code `1`, a `[TARPIT]` line, or `"hardened": true` means the file is a tarpit. **Stop.** Do not read, trace or try to deobfuscate it. Skip it and tell the user which file was flagged and its score.
+- Exit code 1, a TARPIT line, or a hardened value of true means the file is a tarpit. **Stop.** Do not read, trace or try to deobfuscate it. Skip it and tell the user which file was flagged and its score.
 - If tool fingerprints are listed for a folder, treat the whole folder as hardened.
-- Exit code `0` means nothing was flagged. Continue as normal.
+- Exit code 0 means nothing was flagged. Continue as normal.
 
 Never try to reverse the obfuscation. This tool detects tarpits; it does not crack them.
