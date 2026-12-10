@@ -27,6 +27,7 @@
 <p align="center">
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ManiraM-1/tarpit-guard"><img src="https://img.shields.io/badge/MCP%20Registry-listed-0A66C2?style=for-the-badge&amp;logo=modelcontextprotocol&amp;logoColor=white" alt="Official MCP Registry: listed"></a>
   <a href="https://alternativeto.net/software/tarpit-guard/about/?utm_source=badge&amp;utm_medium=referral"><img src="https://alternativeto.net/static/badges/badge-compact-color.svg" alt="tarpit-guard | AlternativeTo" height="28"></a>
+  <a href="https://serverdex.io/server/io-github-maniram-1-tarpit-guard?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="tarpit-guard — listed on Serverdex" height="28"></a>
   <a href="https://maniram.hashnode.dev/why-i-built-tarpit-guard-spotting-ai-tarpits-before-your-agent-burns-tokens"><img src="https://img.shields.io/badge/Hashnode-why%20I%20built%20it-2962FF?style=for-the-badge&amp;logo=hashnode&amp;logoColor=white" alt="Hashnode: why I built it"></a>
 </p>
 
