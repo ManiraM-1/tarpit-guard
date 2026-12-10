@@ -4,11 +4,9 @@
   "version": "0.2.3",
   "description": "Detects obfuscated \"tarpit\" code so Claude stops before burning tokens on it.",
   "author": {
-    "name": "Maniram",
-    "url": "https://github.com/ManiraM-1"
+    "name": "Maniram"
   },
   "homepage": "https://github.com/ManiraM-1/tarpit-guard",
-  "repository": "https://github.com/ManiraM-1/tarpit-guard",
   "license": "MIT",
   "keywords": [
     "security",
