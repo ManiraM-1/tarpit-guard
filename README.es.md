@@ -19,6 +19,8 @@
 
 <p align="center"><strong>Encuéntralo en</strong></p>
 
+<p align="center"><a href="https://claude.ai/customize/plugins/id/b6e51c8b-6bcb-42b8-9a63-27169fbb8d44%40anthropic-plugin-directory"><strong>Plugin de Claude</strong></a> en el directorio oficial de plugins de Claude, para Claude Code, Cowork y las apps de Claude</p>
+
 <p align="center">
   <a href="https://mcprush.com/to/tarpit-guard-mcp?ref=badge"><img src="https://mcprush.com/badge/tarpit-guard-mcp/card.svg" alt="Tarpit Guard MCP on mcprush" height="130"></a>
   <a href="https://glama.ai/mcp/servers/ManiraM-1/tarpit-guard"><img src="https://glama.ai/mcp/servers/ManiraM-1/tarpit-guard/badges/card.svg" alt="tarpit-guard MCP server on Glama" height="130"></a>
@@ -259,9 +261,11 @@ jobs:
 
 ## Uso en Claude
 
+**Directorio de plugins de Claude (Claude Code, Cowork y las apps de Claude).** tarpit-guard está en el directorio oficial de plugins de Claude. [Abre la página del plugin tarpit-guard](https://claude.ai/customize/plugins/id/b6e51c8b-6bcb-42b8-9a63-27169fbb8d44%40anthropic-plugin-directory) y agrégalo, o busca **tarpit-guard** en la página de plugins de Claude. El plugin agrega una skill `tarpit-check` que le indica a Claude que ejecute la CLI de `tarpit-guard` antes de leer código sospechoso, así que primero [instala la CLI](#instalación).
+
 **Claude Desktop (un clic y nada más que instalar).** Descarga `tarpit-guard-<version>.mcpb` del [último release](https://github.com/ManiraM-1/tarpit-guard/releases/latest) y haz doble clic, o arrástralo a la ventana de Claude Desktop. También puedes abrir **Settings > Extensions > Advanced settings > Install Extension...** y elegir el archivo. Claude Desktop instala Python y las dependencias por ti.
 
-**Claude Code.** Instala el plugin desde este repositorio. Agrega una skill `tarpit-check` que le indica a Claude que ejecute la CLI de `tarpit-guard` antes de leer código sospechoso:
+**Claude Code, desde este repositorio.** También puedes instalar el mismo plugin directamente desde GitHub:
 
 ```
 /plugin install tarpit-guard --marketplace ManiraM-1/tarpit-guard
