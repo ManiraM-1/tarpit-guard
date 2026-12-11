@@ -218,12 +218,14 @@ tarpit-guard path/to/file.js            # score a single file
 tarpit-guard path/to/repo               # scan a tree + report fingerprints
 tarpit-guard path/to/repo --quiet       # only show flagged files
 tarpit-guard path/to/repo --top 10      # only show the 10 highest-scoring files
+tarpit-guard path/to/repo --exclude vendor --exclude third_party                             # skip additional directories by name
 tarpit-guard path/to/repo --json        # machine-readable report
 tarpit-guard path/to/repo --threshold 45
 tarpit-guard --mcp                      # start the MCP server instead (needs the [mcp] extra)
 
 python -m tarpit_guard.cli path/to/file.js   # if the console script is not on PATH
 ```
+Use `--exclude NAME` multiple times to skip additional directory names during scanning. Built-in exclusions such as `node_modules` and `.git` remain active.
 
 See [`SCHEMA.md`](SCHEMA.md) for the frozen `--json` and MCP output schema contract.
 

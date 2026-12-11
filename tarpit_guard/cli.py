@@ -10,12 +10,15 @@ SCAN_EXTS = {".js", ".mjs", ".cjs", ".ts", ".jsx", ".tsx", ".py", ".wasm.js"}
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", "__pycache__", ".venv"}
 
 
-def _iter_files(root):
+def _iter_files(root, extra_excludes=None):
+    excluded_dirs = SKIP_DIRS | set(extra_excludes or [])
+
     if os.path.isfile(root):
         yield root
         return
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        dirnames[:] = [d for d in dirnames if d not in excluded_dirs]
+
         for f in filenames:
             if os.path.splitext(f)[1] in SCAN_EXTS:
                 yield os.path.join(dirpath, f)
@@ -42,6 +45,8 @@ def main(argv=None):
                         help="Score at/above which a file is called a tarpit.")
     parser.add_argument("--quiet", action="store_true",
                         help="Only print files at/above the threshold.")
+    parser.add_argument("--exclude", action="append", default=[],metavar="NAME",
+                        help="Additional directory name to exclude (repeatable).")
     parser.add_argument("--top", type=_positive_int, default=None, metavar="N",
                         help="Only print the N highest-scoring files (text mode only; "
                              "applied after --quiet; exit code still covers all files).")
@@ -64,7 +69,7 @@ def main(argv=None):
     fingerprints = repo_fingerprints(args.path) if os.path.isdir(args.path) else []
 
     results = []
-    for fp in _iter_files(args.path):
+    for fp in _iter_files(args.path, args.exclude):
         r = analyze_file(fp)
         if "error" in r:
             continue
