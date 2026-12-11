@@ -19,7 +19,7 @@
 
 <p align="center"><strong>Find it on</strong></p>
 
-<p align="center"><strong>Claude plugin</strong> in Claude's official plugin directory, for Claude Code, Cowork and the Claude apps</p>
+<p align="center"><a href="https://claude.ai/customize/plugins/id/b6e51c8b-6bcb-42b8-9a63-27169fbb8d44%40anthropic-plugin-directory"><strong>Claude plugin</strong></a> in Claude's official plugin directory, for Claude Code, Cowork and the Claude apps</p>
 
 <p align="center">
   <a href="https://mcprush.com/to/tarpit-guard-mcp?ref=badge"><img src="https://mcprush.com/badge/tarpit-guard-mcp/card.svg" alt="Tarpit Guard MCP on mcprush" height="130"></a>
@@ -299,7 +299,7 @@ The action supports the following inputs:
 
 ## Use it in Claude
 
-**Claude plugin directory (Claude Code, Cowork and the Claude apps).** tarpit-guard is listed in Claude's official plugin directory. Open the plugins page in Claude, search for **tarpit-guard** and add it. The plugin adds a `tarpit-check` skill that tells Claude to run the `tarpit-guard` CLI before it reads suspicious code, so [install the CLI](#install) first.
+**Claude plugin directory (Claude Code, Cowork and the Claude apps).** tarpit-guard is listed in Claude's official plugin directory. [Open the tarpit-guard plugin page](https://claude.ai/customize/plugins/id/b6e51c8b-6bcb-42b8-9a63-27169fbb8d44%40anthropic-plugin-directory) and add it, or search for **tarpit-guard** on the plugins page in Claude. The plugin adds a `tarpit-check` skill that tells Claude to run the `tarpit-guard` CLI before it reads suspicious code, so [install the CLI](#install) first.
 
 **Claude Desktop (one click, nothing else to install).** Download `tarpit-guard-<version>.mcpb` from the [latest release](https://github.com/ManiraM-1/tarpit-guard/releases/latest) and double-click it, or drag it into the Claude Desktop window. You can also open **Settings > Extensions > Advanced settings > Install Extension...** and pick the file. Claude Desktop sets up Python and the dependencies for you.
 
