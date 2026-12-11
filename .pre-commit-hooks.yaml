@@ -1,0 +1,15 @@
+# pre-commit hook for tarpit-guard
+# Run: pre-commit try-repo . tarpit-guard --all-files
+# Or add to .pre-commit-config.yaml:
+#   - repo: .
+#     hooks:
+#       - id: tarpit-guard
+- id: tarpit-guard
+  name: tarpit-guard
+  description: >
+    Flag intentionally obfuscated / token-burning code before spending analysis budget.
+    Blocks commits that add known hostile patterns (BLA, js-obfuscator output).
+  language: python
+  entry: python -m tarpit_guard.pre_commit
+  types: [javascript, typescript, python]
+  pass_filenames: true
