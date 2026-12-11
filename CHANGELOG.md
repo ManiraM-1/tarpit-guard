@@ -14,6 +14,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `benchmark/`: a reproducible benchmark on 92 real library files and 114
   obfuscated files from BLA, javascript-obfuscator, js-confuser and PyArmor.
 - Benchmark comparison with obfuscation-detector, shown as a chart in the README.
+- Add a repeatable `--exclude NAME` CLI option to skip additional directory names during scanning (#12).
 
 ### Fixed
 - False alarms on ordinary libraries that use `fromCharCode`/`charCodeAt`

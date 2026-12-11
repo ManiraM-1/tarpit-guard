@@ -5,8 +5,10 @@ import io
 import json
 import os
 import unittest
+import tempfile
 
 from tarpit_guard.cli import main
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = os.path.join(ROOT, "corpus")
@@ -66,6 +68,31 @@ class TestTop(unittest.TestCase):
         _, plain = _run([CORPUS, "--json"])
         _, top = _run([CORPUS, "--json", "--top", "1"])
         self.assertEqual(json.loads(plain), json.loads(top))
+
+    def test_exclude_skips_multiple_directories(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+
+            for dirname in ("vendor", "third_party"):
+                folder = root / dirname
+                folder.mkdir()
+                (folder / "sample.js").write_text("const x = 1;")
+
+            app_file = root / "app.js"
+            app_file.write_text("const app = 1;")
+
+            code, out = _run([
+                str(root),
+                "--exclude", "vendor",
+                "--exclude", "third_party",
+                "--json"
+            ])
+
+            report = json.loads(out)
+
+            self.assertEqual(report["scanned"], 1)
+            self.assertEqual(len(report["results"]), 1)
+            self.assertTrue(report["results"][0]["path"].endswith("app.js"))
 
     def test_zero_negative_and_non_integer_are_usage_errors(self):
         for bad in ("0", "-3", "abc", "2.5"):

@@ -69,6 +69,56 @@ class IterFilesTest(unittest.TestCase):
 
             self.assertCountEqual(actual,expected)
 
+    def test_custom_directory_scanned_by_default(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / "vendor"
+            folder.mkdir()
+
+            file = folder / "sample.js"
+            file.touch()
+
+            acutal = list(_iter_files(str(root)))
+
+            self.assertCountEqual(acutal,[str(file)])
+
+    def test_custom_excluded_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+
+            vendor = root / "vendor"
+            vendor.mkdir()
+            (vendor / "sample.js").touch()
+
+            app_file = root / "app.js"
+            app_file.touch()
+
+            actual = list(_iter_files(str(root), ["vendor"]))
+
+            self.assertCountEqual(actual,[str(app_file)])
+
+    def test_multiple_custom_exclusions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+
+            (root / "vendor").mkdir()
+            (root / "vendor" / "vendor.js").touch()
+
+            third_party = root / "third_party"
+            third_party.mkdir()
+            (third_party / "library.js").touch()
+
+            nested_vendor = root / "src" / "vendor"
+            nested_vendor.mkdir(parents=True)
+            (nested_vendor / "nested.js").touch()
+
+            app_file = root / "app.js"
+            app_file.touch()
+
+            actual = list(_iter_files(str(root) , ["vendor", "third_party"]))
+
+            self.assertCountEqual(actual, [str(app_file)])
+
     def test_single_file(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
